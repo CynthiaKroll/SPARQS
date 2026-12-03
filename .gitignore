@@ -181,3 +181,5 @@ Desktop.ini
 *.temp
 *.log
 *.bak
+Baseline_Networks/VGG11/.venv/
+Baseline_Networks/VGG11/.venv-photonic/
