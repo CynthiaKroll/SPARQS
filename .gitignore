@@ -183,3 +183,4 @@ Desktop.ini
 *.bak
 Baseline_Networks/VGG11/.venv/
 Baseline_Networks/VGG11/.venv-photonic/
+Baseline_Networks/VGG11/.venv-gpu/

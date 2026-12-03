@@ -174,3 +174,16 @@ Record GPU simulation runtime
 
 Add a hardware power and timing model when hardware parameters are defined
 
+
+## HU A100 GPU Result
+
+- Device: NVIDIA A100 80GB PCIe
+- Noise standard deviation: 0.001
+- Baseline accuracy: 89.97%
+- Photonic-aware accuracy: 89.81%
+- Accuracy change: -0.16 percentage points
+- Baseline GPU simulation time: 83.61 seconds
+- Photonic-aware GPU simulation time: 84.53 seconds
+- GPU simulation overhead: 0.92 seconds
+
+These times represent PyTorch simulation runtime, not physical optical delay.

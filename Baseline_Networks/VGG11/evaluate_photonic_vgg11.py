@@ -248,7 +248,8 @@ def load_model(
 
 
 def main():
-    device = torch.device("cpu")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print("Device:", device)
 
     tile_size = 10
     noise_std = float(os.getenv("PHOTONIC_NOISE", "0.001"))
@@ -343,7 +344,7 @@ def main():
     )
 
     print(
-        f"Baseline CPU time:         "
+        f"Baseline simulation time:         "
         f"{baseline_time:.2f} s"
     )
 
@@ -353,7 +354,7 @@ def main():
     )
 
     print(
-        f"CPU simulation overhead:   "
+        f"Simulation overhead:   "
         f"{simulation_overhead:+.2f} s"
     )
 
