@@ -188,3 +188,7 @@ Baseline_Networks/SwinT/.venv/
 Baseline_Networks/SwinT/.venv-gpu/
 Baseline_Networks/SwinT/data/
 Baseline_Networks/SwinT/*.pth
+Baseline_Networks/LeViT384/.venv/
+Baseline_Networks/LeViT384/.venv-gpu/
+Baseline_Networks/LeViT384/data/
+Baseline_Networks/LeViT384/*.pth

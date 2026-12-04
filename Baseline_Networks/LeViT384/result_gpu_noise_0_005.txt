@@ -1,0 +1,42 @@
+Device: cuda
+Noise: 0.005
+Maximum samples: 10000
+DEBUG: LeViT initialized. num_classes=10, in_features=768
+Loaded parameters: 388/388
+DEBUG: LeViT initialized. num_classes=10, in_features=768
+Loaded parameters: 388/388
+Running baseline...
+Running photonic-aware model...
+
+====================================
+LEVIT-384 PHOTONIC COMPARISON
+====================================
+Samples:                     10000
+Baseline accuracy:           97.64%
+Photonic accuracy:           97.60%
+Accuracy change:             -0.04 pp
+Baseline simulation time:    22.40 s
+Photonic simulation time:    24.60 s
+Simulation overhead:         +2.20 s
+Converted Linear layers:     59
+Converted Conv2d layers:     4
+
+PHOTONICS
+- Convolution layers
+- QKV projections
+- Attention output projections
+- MLP Linear layers
+- Downsampling projections
+- Final classifier
+
+CMOS
+- BatchNorm and LayerNorm
+- Softmax
+- Hardswish and other activations
+- Residual addition
+- Reshaping
+- Memory and control
+- E/O and O/E conversion
+
+LIMITATION
+- This is photonic-aware PyTorch emulation, not physical optical hardware.
