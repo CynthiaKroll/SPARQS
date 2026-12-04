@@ -1,0 +1,41 @@
+Device: cuda
+Noise: 0.001
+Maximum samples: 10000
+DEBUG: Patching Swin head to Sequential(LayerNorm, Linear(100)) to match checkpoint.
+DEBUG: Swin initialized. num_classes=100 (patched for C100 if needed)
+DEBUG: Patching Swin head to Sequential(LayerNorm, Linear(100)) to match checkpoint.
+DEBUG: Swin initialized. num_classes=100 (patched for C100 if needed)
+Running baseline...
+Running photonic-aware model...
+
+====================================
+SWIN-T PHOTONIC COMPARISON
+====================================
+Samples:                     10000
+Baseline accuracy:           88.99%
+Photonic accuracy:           89.09%
+Accuracy change:             +0.10 pp
+Baseline simulation time:    34.56 s
+Photonic simulation time:    39.46 s
+Simulation overhead:         +4.89 s
+Converted Linear layers:     52
+Converted Conv2d layers:     1
+
+PHOTONICS
+- Patch-embedding convolution
+- QKV Linear projections
+- Attention output projections
+- MLP Linear layers
+- Patch-merging Linear layers
+- Final classification layer
+
+CMOS
+- LayerNorm
+- Softmax
+- GELU
+- Window partitioning and shifting
+- Residual addition
+- Reshaping, memory and control
+
+LIMITATION
+- This is photonic-aware PyTorch emulation, not physical optical hardware.

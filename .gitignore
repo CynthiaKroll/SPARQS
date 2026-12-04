@@ -184,3 +184,7 @@ Desktop.ini
 Baseline_Networks/VGG11/.venv/
 Baseline_Networks/VGG11/.venv-photonic/
 Baseline_Networks/VGG11/.venv-gpu/
+Baseline_Networks/SwinT/.venv/
+Baseline_Networks/SwinT/.venv-gpu/
+Baseline_Networks/SwinT/data/
+Baseline_Networks/SwinT/*.pth
