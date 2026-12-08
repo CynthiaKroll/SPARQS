@@ -1,57 +1,92 @@
-# Swin-T Photonic-Aware Evaluation
+\# Swin-T Photonic-Aware Evaluation
 
-## Baseline
 
-- Model: Swin-Tiny
-- Dataset: CIFAR-100
-- Test images: 10,000
-- Checkpoint-reported baseline: 89.13%
-- Reproduced baseline: 88.99%
-- Device: NVIDIA A100 80GB PCIe
 
-## Photonic-Aware Conversion
+\## Workflow
 
-Converted:
 
-- 52 Linear layers
-- 1 patch-embedding Conv2d layer
-- QKV projections
-- Attention output projections
-- MLP Linear layers
-- Patch-merging Linear layers
-- Final classifier
 
-## GPU Accuracy Results
+1\. Ran the original Swin-T on CIFAR-100.
 
-- Noise 0.000: 88.99%
-- Noise 0.001: 89.09%
-- Noise 0.005: 89.26%
-- Noise 0.010: 88.07%
+2\. Inspected the architecture.
 
-Small accuracy increases are random noise variation and should not be interpreted as improvements.
+3\. Selected Linear and Conv2d operations for photonics.
 
-## Photonics
+4\. Added simulated noise to those operations.
 
-- Patch-embedding convolution
-- QKV projections
-- Attention output projections
-- MLP Linear layers
-- Patch-merging Linear layers
-- Final classifier
+5\. Ran both models on the same full test set.
 
-## CMOS
+6\. Compared accuracy and identified Photonics vs CMOS.
 
-- LayerNorm
-- Softmax
-- GELU
-- Window partitioning and shifting
-- Residual addition
-- Reshaping
-- Memory and control
-- E/O and O/E conversion
 
-## Conclusion
 
-Swin-T remains stable through simulated noise 0.005. At noise 0.010, accuracy decreases by 0.92 percentage points.
+\## Results
 
-This is photonic-aware PyTorch emulation. GPU runtime is simulation time, not physical optical delay. Physical power and energy efficiency are not measured.
+
+
+\- Test images: 10,000
+
+\- Device: Local CPU
+
+\- Simulated noise: 0.01
+
+\- Checkpoint-reported baseline: 89.13%
+
+\- Reproduced original accuracy: 88.99%
+
+\- Photonic-aware accuracy: 88.32%
+
+\- Accuracy change: -0.67 percentage points
+
+
+
+\## Photonics
+
+
+
+\- 52 Linear layers
+
+\- 1 patch-embedding Conv2d layer
+
+\- QKV projections
+
+\- Attention output projections
+
+\- MLP Linear layers
+
+\- Patch-merging projections
+
+\- Final classifier
+
+
+
+\## CMOS
+
+
+
+\- LayerNorm
+
+\- Softmax
+
+\- GELU
+
+\- Window partitioning and shifting
+
+\- Residual addition
+
+\- Reshaping
+
+\- Memory and control
+
+
+
+\## Conclusion
+
+
+
+The photonic-aware Swin-T retained most of the original accuracy. At simulated noise 0.01, accuracy decreased by 0.67 percentage points.
+
+
+
+This is software-based photonic-aware emulation, not physical photonic hardware. Physical power, delay and efficiency were not measured.
+
