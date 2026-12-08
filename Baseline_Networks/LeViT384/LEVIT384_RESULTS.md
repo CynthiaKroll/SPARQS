@@ -1,54 +1,90 @@
-# LeViT-384 Photonic-Aware Evaluation
+\# LeViT-384 Photonic-Aware Evaluation
 
-## Baseline
 
-- Model: LeViT-384
-- Dataset: CIFAR-10
-- Test images: 10,000
-- Checkpoint-reported baseline: 97.64%
-- Reproduced baseline: 97.64%
-- Device: NVIDIA A100 80GB PCIe
 
-## Photonic-Aware Conversion
+\## Workflow
 
-Converted:
 
-- 59 Linear layers
-- 4 Conv2d layers
-- QKV projections
-- Attention output projections
-- MLP Linear layers
-- Downsampling projections
-- Final classifier
 
-## GPU Accuracy Results
+1\. Ran the original LeViT-384 on CIFAR-10.
 
-- Noise 0.000: 97.64%
-- Noise 0.001: 97.63%
-- Noise 0.005: 97.60%
-- Noise 0.010: 97.60%
+2\. Inspected the architecture.
 
-## Photonics
+3\. Selected Linear and Conv2d operations for photonics.
 
-- Convolution layers
-- QKV projections
-- Attention output projections
-- MLP Linear layers
-- Downsampling projections
-- Final classifier
+4\. Added simulated noise to those operations.
 
-## CMOS
+5\. Ran both models on the same full test set.
 
-- BatchNorm and LayerNorm
-- Softmax
-- Hardswish and other activations
-- Residual addition
-- Reshaping
-- Memory and control
-- E/O and O/E conversion
+6\. Compared accuracy and identified Photonics vs CMOS.
 
-## Conclusion
 
-LeViT-384 remains stable through simulated noise 0.010. The maximum measured accuracy loss is 0.04 percentage points.
 
-This is photonic-aware PyTorch emulation. GPU runtime is simulation time, not physical optical delay. Physical power and energy efficiency are not measured.
+\## Results
+
+
+
+\- Test images: 10,000
+
+\- Device: Local CPU
+
+\- Simulated noise: 0.001
+
+\- Checkpoint-reported baseline: 97.64%
+
+\- Reproduced original accuracy: 97.65%
+
+\- Photonic-aware accuracy: 97.67%
+
+\- Accuracy change: +0.02 percentage points
+
+
+
+\## Photonics
+
+
+
+\- 59 Linear layers
+
+\- 4 Conv2d layers
+
+\- QKV projections
+
+\- Attention output projections
+
+\- MLP Linear layers
+
+\- Downsampling projections
+
+\- Final classifier
+
+
+
+\## CMOS
+
+
+
+\- Normalisation
+
+\- Softmax
+
+\- Activations
+
+\- Residual addition
+
+\- Reshaping
+
+\- Memory and control
+
+
+
+\## Conclusion
+
+
+
+The photonic-aware LeViT-384 retained the original accuracy. The increase of 0.02 percentage points is normal random-noise variation and does not indicate an accuracy improvement.
+
+
+
+This is software-based photonic-aware emulation, not physical photonic hardware. Physical power, delay and efficiency were not measured.
+
