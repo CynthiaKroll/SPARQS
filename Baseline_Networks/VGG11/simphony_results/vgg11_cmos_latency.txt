@@ -1,0 +1,10 @@
+VGG11 CMOS CPU latency benchmark
+
+CPU: Intel Core i7-11370H
+Threads: 4
+Warm-up runs: 50
+Measured runs: 500
+
+Full CMOS VGG11: mean=5.132536 ms, median=5.382000 ms, std=0.656819 ms
+CMOS features: mean=3.080919 ms, median=3.135450 ms, std=0.309469 ms
+CMOS classifier: mean=1.874205 ms, median=1.971750 ms, std=0.234213 ms

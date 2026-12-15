@@ -1,0 +1,22 @@
+VGG11 SimPhony Conv-Only Photonic Candidate
+
+Architecture: LT/TeMPO
+Precision: 4-bit
+Batch size: 1
+
+Photonic layers: 8 Conv2d
+CMOS layers: 3 Linear, BatchNorm, ReLU, pooling and Dropout
+
+Photonic energy: 51539416.01218083 pJ
+Photonic energy: 51.539416 µJ per image
+
+Tuning latency: 4.362e-06 s
+Tuning latency: 4.362 µs
+
+Static latency: 4.4018e-06 s
+Static latency: 4.4018 µs
+
+Important:
+These values cover the simulated photonic workload only.
+CMOS classifier cost and conversion overhead are not included.
+One mapping iteration was used for structural estimation.

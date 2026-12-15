@@ -1,0 +1,43 @@
+VGG11 Preliminary End-to-End Mapping Comparison
+
+CMOS baseline:
+Intel Core i7-11370H, PyTorch CPU, 4 threads, batch size 1
+
+FULL CMOS
+Measured latency: 5.132536 ms
+Estimated energy at 28-35 W: 143.711-179.639 mJ
+
+CONV PHOTONIC + LINEAR CMOS
+Photonic Conv latency: 0.0044018 ms
+Measured CMOS classifier latency: 1.874205 ms
+Combined compute latency: 1.878607 ms
+Speed-up over full CMOS: 2.732x
+Estimated total energy at 28-35 W: 52.529-65.649 mJ
+
+CONV CMOS + LINEAR PHOTONIC
+Measured CMOS features latency: 3.080919 ms
+Photonic Linear latency: 0.0067250 ms
+Combined compute latency: 3.087644 ms
+Speed-up over full CMOS: 1.662x
+Estimated total energy at 28-35 W: 86.345-107.911 mJ
+
+ALL PHOTONIC
+SimPhony latency: 0.0111268 ms
+SimPhony energy: 0.130556 mJ
+Speed-up over full CMOS CPU latency: 461.277x
+Measured accuracy: 89.43%
+Baseline accuracy: 89.99%
+Accuracy change: -0.56 percentage points
+
+Interpretation:
+All-photonic gives the lowest simulated energy and latency with a measured
+accuracy reduction of 0.56 percentage points. Among the two hybrid candidates,
+Conv-photonic plus Linear-CMOS gives the lower estimated compute latency and
+energy.
+
+Limitations:
+Hybrid latency excludes boundary transfer delay.
+CPU energy uses a 28-35 W sensitivity assumption, not measured package power.
+The CMOS baseline is a general-purpose laptop CPU, whereas SimPhony models
+an LT/TeMPO accelerator.
+One TorchONN mapping iteration was used for structural estimation.

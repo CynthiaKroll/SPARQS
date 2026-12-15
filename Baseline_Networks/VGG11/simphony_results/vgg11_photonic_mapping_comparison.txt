@@ -1,0 +1,32 @@
+VGG11 SimPhony Photonic Mapping Comparison
+
+Configuration:
+Architecture: LT/TeMPO
+Precision: 4-bit
+Batch size: 1
+Mapping iterations: 1
+
+ALL-PHOTONIC
+Photonic layers: 8 Conv2d + 3 Linear
+Energy: 130.556454 µJ
+Tuning latency: 11.0524 µs
+Static latency: 11.1268 µs
+
+CONV-ONLY PHOTONIC
+Photonic layers: 8 Conv2d
+CMOS layers: 3 Linear
+Photonic energy: 51.539416 µJ
+Photonic tuning latency: 4.3620 µs
+Photonic static latency: 4.4018 µs
+
+LINEAR-ONLY PHOTONIC
+Photonic layers: 3 Linear
+CMOS layers: 8 Conv2d
+Photonic energy: 79.017038 µJ
+Photonic tuning latency: 6.6904 µs
+Photonic static latency: 6.7250 µs
+
+Important:
+Partial-mapping values cover only photonic workloads.
+CMOS energy, CMOS latency and domain-conversion overhead are not included.
+These are architecture-level estimates, not physical measurements.

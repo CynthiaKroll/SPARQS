@@ -1,0 +1,21 @@
+VGG11 SimPhony All-Photonic Candidate
+
+Architecture: LT/TeMPO
+Precision: 4-bit
+Batch size: 1
+Photonic layers: 8 Conv2d + 3 Linear
+CMOS layers: BatchNorm, ReLU, pooling and Dropout
+
+Total energy: 130556453.87714791 pJ
+Total energy: 130.556454 µJ per image
+
+Tuning latency: 1.10524e-05 s
+Tuning latency: 11.0524 µs
+
+Static latency: 1.11268e-05 s
+Static latency: 11.1268 µs
+
+Note:
+SimPhony architecture-level estimate, not a physical measurement.
+One mapping iteration was used for fast structural estimation.
+This result must not be used as converted-model accuracy.
